@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.15 - 2026-12-26
+
+### Features
+- Add eight MiniMax H3 workflows through ComfyUI-Mie-Tela V2. H3 Image supports text generation, single-image editing and up to nine ordered reference pictures. Video supports text, first frame, first and last frames, picture references and motion reference videos.
+- Check Tela checkpoint, text encoder, VAE and LoRA paths during preflight. Validate dimensions in multiples of 32 before submission.
+
+### Workflow selection
+- Prefer Z-Image Turbo for portraits from text, H3 Image for general images and edits, and H3 Tela for video. Explicit workflow choices take precedence. Existing specialist workflows remain available.
+- Repeated image inputs preserve picture order in supported reference workflows. Unknown or duplicate media roles now report an error when repeats are unsupported.
+- H3 requires the Mie Tela plugin, its runtime and matching weights on the ComfyUI server. To keep using the previous general image workflow, pass `--workflow z_image_turbo`.
+
 ## 0.1.14 - 2026-10-13
 
 ### Features

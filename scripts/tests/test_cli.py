@@ -158,14 +158,18 @@ class TestCLIWorkflowFlag:
         assert data["error"]["code"] == "WORKFLOW_NOT_REGISTERED"
         assert data["workflow_id"] == "nonexistent"
 
-    def test_default_workflow_is_z_image_turbo(self):
-        """Without --workflow, should default to z_image_turbo."""
+    def test_default_workflow_is_h3_image(self):
         result = _run_module(
             "--server", "http://127.0.0.1:59999",
             "--prompt", "test",
         )
         data = json.loads(result.stdout)
-        assert data["workflow_id"] == "z_image_turbo"
+        assert data["workflow_id"] == "minimax_h3_image"
+
+    def test_explicit_equals_form_overrides_portrait_selection(self):
+        result = _run_module("--server", "http://127.0.0.1:59999",
+                             "--workflow=minimax_h3_image", "-p", "人像写真")
+        assert json.loads(result.stdout)["workflow_id"] == "minimax_h3_image"
 
     def test_auto_selects_poster_workflow_when_keyword_matches(self):
         """Without --workflow, poster-like prompts should select a better-matching registered workflow."""

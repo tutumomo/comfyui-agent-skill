@@ -171,6 +171,6 @@ class TestCLIIntegration:
 
         data = json.loads(proc.stdout)
         assert data["success"] is True
-        assert data["workflow_id"] == "z_image_turbo"
+        assert data["workflow_id"] == "minimax_h3_image"
         assert len(data["outputs"]) >= 1
         assert Path(data["outputs"][0]["path"]).exists()

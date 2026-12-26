@@ -101,6 +101,13 @@ comfyui-agent-skill-mie save-server http://localhost:8188
 - macOS：`~/Library/Application Support/comfyui-skill`
 - Linux：`$XDG_DATA_HOME/comfyui-skill` 或 `~/.local/share/comfyui-skill`
 
+## 推荐工作流
+
+- 人像、人物写真文生图首选 `z_image_turbo`。
+- 普通文生图、多图参考和图片编辑优先使用 H3 Image。人像换背景、换衣服等编辑也走 H3 Image。
+- 视频优先使用 H3（Tela），按首帧、首尾帧、参考图或参考视频选择工作流。
+- 海报文字、动漫和产品概念图保留专项推荐。指定 `--workflow` 时以指定值为准。
+
 ## 已注册工作流
 
 稳定（配置均在 `assets/workflows/*.config.json` 中评审过）：
@@ -110,6 +117,8 @@ comfyui-agent-skill-mie save-server http://localhost:8188
 - `qwen3_tts`（文本转语音）
 - `ltx_23_t2v_distill`（文生视频）
 - `ltx_23_i2v_distilled`（图生视频）
+- [MiniMax H3（Mie Tela V2）](references/workflows.md#minimax-h3-via-mie-tela-v2) 支持文生视频 `minimax_h3_tela_t2v`、首帧 `minimax_h3_tela_i2v`、首尾帧 `minimax_h3_tela_fl2v`、参考图 `minimax_h3_tela_r2v`、参考视频 `minimax_h3_tela_v2v`。
+- MiniMax H3 Image 支持文生图 `minimax_h3_image`、单图编辑 `minimax_h3_image_edit`、1 至 9 张参考图生图 `minimax_h3_image_ref`。按顺序重复传入 `--image`，在提示词中用 `<Picture 1>`、`<Picture 2>` 指代。
 - `ace_step_15_music`（音乐/音频）
 - `qwen_image_2512_4step`（文生图，适合海报、含文字的图片）
 - `anima_turbo`（动漫/插画文生图，暂无示例）

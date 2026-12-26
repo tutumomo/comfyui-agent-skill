@@ -127,7 +127,7 @@ wheels = [
 
 [[package]]
 name = "comfyui-agent-skill-mie"
-version = "0.1.2"
+version = "0.1.15"
 source = { editable = "." }
 dependencies = [
     { name = "requests" },
